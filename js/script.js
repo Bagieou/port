@@ -6,7 +6,7 @@ const CERTIFICATES = [
   { title: "Introduction to SAFe", issuer: "SimpliLean", date: "September 2026", file: "certificates/Introduction to SAFe.pdf" },
   { title: "Introduction to Scrumban", issuer: "SimpliLearn", date: "September 2026", file: "certificates/Introduction to Scrumban.pdf" },
   { title: "AWS Academy Graduate - Cloud Foundations - Training Badge", issuer: "AWS Academy", date: "December 2026", file: "certificates/AWS_Academy_Graduate_Cloud_Foundations_Training_Badge_Badge20261209-20-qvws5b.pdf" },
-  { title: "Ethical Hacking Essentials" , issuer: "EC COUNCIL", data: "December 2026", file: "certificates/ECC-EHE-CERTIFICATE.pdf"},
+  { title: "Ethical Hacking Essentials" , issuer: "EC COUNCIL", data: "December 2026", file: "certificates/ECC-EHE-Certificate.pdf"},
   // add more here
 ];
 
