@@ -2,18 +2,14 @@
 const RESUME = { title: "Resume", file: "resume/Buenafe, Ieou Gheo.pdf" };
 
 const CERTIFICATES = [
-  { title: "Introduction to SAFe", issuer: "SimpliLean", date: "September 2026", file: "certificates/Introduction to SAFe (SimpliLearn).pdf" },
-  { title: "Introduction to Scrumban", issuer: "SimpliLearn", date: "September 2026", file: "certificates/Introduction to Scrumban (SimpliLearn).pdf" },
+  { title: "Java Fundamentals" , issuer: "Oracle Academy", data: "June 2024", file: "certificates/Java Fundamentals.pdf"},
+  { title: "Introduction to SAFe", issuer: "SimpliLean", date: "September 2026", file: "certificates/Introduction to SAFe.pdf" },
+  { title: "Introduction to Scrumban", issuer: "SimpliLearn", date: "September 2026", file: "certificates/Introduction to Scrumban.pdf" },
   { title: "AWS Academy Graduate - Cloud Foundations - Training Badge", issuer: "AWS Academy", date: "December 2026", file: "certificates/AWS_Academy_Graduate_Cloud_Foundations_Training_Badge_Badge20261209-20-qvws5b.pdf" },
+  { title: "Ethical Hacking Essentials" , issuer: "EC COUNCIL", data: "December 2026", file: "certificates/ECC-EHE-CERTIFICATE.pdf"},
   // add more here
 ];
 
-const REQUIREMENTS = [
-  { label: "SSS Number", number: "00-0000088-8",  status: "Available", icon: "id" },
-  { label: "Pag-IBIG MID Number", number: "0000-0000-0493",  status: "Available", icon: "home" },
-  { label: "PhilHealth ID Number", number: "00-0000000522", status: "Available", icon: "shield" },
-  { label: "TIN ID Number", number: "000000573", status: "Available", icon: "tax" },
-];
 /* EDIT HERE: get a free access key at https://web3forms.com (use the email you want messages delivered to) */
 const CONTACT_CONFIG = { accessKey: "YOUR_WEB3FORMS_ACCESS_KEY", toEmail: "buenafegheo@gmail.com" };
 const CONTACT = { email: CONTACT_CONFIG.toEmail, phone: "+63 9682984065", linkedin: "https://www.linkedin.com/in/ieou-buenafe-5999b62b9/", location: "Taguig City, Philippines" };
@@ -141,13 +137,6 @@ $("#certGrid").innerHTML = CERTIFICATES.map((c, i) =>
 document.querySelectorAll(".cert").forEach(b => { watch($(".thumb", b), $(".thumb", b).dataset.file); hoverOpen(b, () => openLB(CERTIFICATES, +b.dataset.i, b)); });
 
 /* requirements (plain numbers, masked) */
-function mask(n) { let d = (n.match(/\d/g) || []).length, keep = d - VISIBLE_DIGITS; return n.replace(/\d/g, x => (keep-- > 0 ? "•" : x)); }
-$("#reqGrid").innerHTML = REQUIREMENTS.map(r =>
-  `<article class="card req reveal"><span class="ic" data-ic="${r.icon || "id"}"></span><div>
-    <h3>${esc(r.label)}${r.optional ? ' <span class="opt">(if available)</span>' : ""}</h3>
-    <span class="badge ${r.status === "Submitted" ? "sub" : "av"}">${esc(r.status)}</span>
-    <div class="num" aria-label="Masked number">${esc(mask(r.number))}</div></div></article>`).join("");
-
 /* contact (EDIT HERE in CONTACT above) + working email form */
 $("#contactGrid").innerHTML =
   `<a class="card reveal" href="mailto:${esc(CONTACT.email)}"><span class="ic" data-ic="mail"></span><span><small>Email</small>${esc(CONTACT.email)}</span></a>
